@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f6f3f2",
+                    "on-primary-fixed": "#001a40",
+                    "tertiary-fixed-dim": "#ffb694",
+                    "on-surface-variant": "#424752",
+                    "secondary-fixed-dim": "#b3c7f1",
+                    "on-secondary-fixed-variant": "#34476a",
+                    "on-primary": "#ffffff",
+                    "on-tertiary-fixed-variant": "#7b2f00",
+                    "inverse-surface": "#313030",
+                    "on-primary-fixed-variant": "#004491",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#351000",
+                    "surface-container": "#f0eded",
+                    "tertiary-fixed": "#ffdbcc",
+                    "outline-variant": "#c2c6d4",
+                    "surface-bright": "#fcf9f8",
+                    "primary-fixed": "#d7e2ff",
+                    "surface-dim": "#dcd9d9",
+                    "on-error-container": "#93000a",
+                    "background": "#fcf9f8",
+                    "tertiary": "#722b00",
+                    "on-background": "#1c1b1b",
+                    "on-error": "#ffffff",
+                    "on-surface": "#1c1b1b",
+                    "surface-variant": "#e5e2e1",
+                    "inverse-primary": "#acc7ff",
+                    "on-primary-container": "#bbd0ff",
+                    "surface": "#fcf9f8",
+                    "primary": "#003f87",
+                    "surface-tint": "#115cb9",
+                    "on-secondary": "#ffffff",
+                    "outline": "#727784",
+                    "surface-container-highest": "#e5e2e1",
+                    "primary-fixed-dim": "#acc7ff",
+                    "on-secondary-fixed": "#041b3c",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#eae7e7",
+                    "on-secondary-container": "#475a7f",
+                    "inverse-on-surface": "#f3f0ef",
+                    "primary-container": "#0056b3",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#983c00",
+                    "secondary-fixed": "#d7e2ff",
+                    "secondary-container": "#bfd2fd",
+                    "error-container": "#ffdad6",
+                    "secondary": "#4c5e84",
+                    "on-tertiary-container": "#ffc2a7"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Inter"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .tonal-transition {
+            background: linear-gradient(180deg, rgba(246,243,242,0) 0%, rgba(246,243,242,1) 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-container selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center px-6 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors active:scale-95 duration-200">
+<span class="material-symbols-outlined text-blue-900" data-icon="grid_view">grid_view</span>
+</button>
+<h1 class="text-xl font-black tracking-tighter text-blue-900">Placement Portal</h1>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden md:flex gap-8">
+<a class="text-blue-700 font-semibold" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="#">Quizzes</a>
+<a class="text-slate-500 hover:text-blue-700 transition-colors" href="#">Jobs</a>
+</nav>
+<div class="h-10 w-10 rounded-full bg-surface-container-high border-2 border-primary-fixed overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up professional headshot of a young male professional with a confident smile, wearing a white shirt, studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWusp-26uLm-b6YrsD23XwSLIYCw6yt3McqbPzTbslK6Y3DINr607QBCLvCUzG4rsVDcvc5jPxOAt_OD6e4wkKG7BKKu2RjWgImmNuo4cqnBVj9aMl53-TTVRTCnsl49lKRELQbPZK4ljGk4q2MU85HSqesMSH64eBQ4cgbB9AFYhuCnaXujN9cjgKkVnjkJHc3ws-mP4sn81fhhlEyVPTHy2Td-PIMJ0VBC3xCe5Lk9WpQ9Vg8UMoUD51ogHOnm5RN3tTmTHTldo"/>
+</div>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 max-w-7xl mx-auto">
+<!-- Hero Branding Section -->
+<section class="mb-12">
+<span class="label-sm text-[11px] font-bold uppercase tracking-widest text-primary mb-2 block">Performance Analytics</span>
+<h2 class="text-5xl md:text-6xl font-bold tracking-tight text-on-surface mb-4">Leaderboard</h2>
+<p class="text-on-surface-variant max-w-2xl text-lg">Real-time ranking of top candidates based on technical evaluations, aptitude scores, and soft-skill assessments.</p>
+</section>
+<!-- Top 3 Podium (Asymmetric Bento Style) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-12">
+<!-- Rank 2 -->
+<div class="lg:col-span-3 lg:mt-12 bg-surface-container-low rounded-xl p-8 flex flex-col items-center text-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-slate-400 text-3xl" data-icon="emoji_events">emoji_events</span>
+</div>
+<div class="w-24 h-24 rounded-full border-4 border-slate-300 p-1 mb-4">
+<img alt="Candidate" class="w-full h-full object-cover rounded-full" data-alt="Professional portrait of a young woman with glasses, confident expression, neutral background, soft editorial lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDovBUAW1W5U-Yz7O9kTn6cNY7_UP1Qb9ux350FGaRnpQXJJ54E6cP7YDsAyzUSdMHdILFa-rycqyTPp7W1xZ6t3uWE4NGA4x5zkbBqzbKqK4BR9T4cDcfobCwhgfgVyNcKhoq8pQ6n03kiifDua4CduLMqaGVBf-wHpx3TU3VK4hi5orjB-VI7zKWcHsxlKQ2CYcz8vem9ksIjJMEF-6p659Oz_DYnjq1Nztsh7pgJkjr2OHu5M_9by0vKXMSJV8IduUA2D-sH36k"/>
+</div>
+<div class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-1">Rank #2</div>
+<h3 class="text-xl font-bold text-on-surface mb-1">Elena Rodriguez</h3>
+<div class="text-primary font-black text-2xl tracking-tighter">984 <span class="text-xs uppercase tracking-normal font-medium text-on-surface-variant">Pts</span></div>
+<div class="mt-4 px-3 py-1 bg-white rounded-full text-xs font-bold text-slate-500 uppercase">CS - Stanford</div>
+</div>
+<!-- Rank 1 (The Hero) -->
+<div class="lg:col-span-6 bg-gradient-to-br from-primary to-primary-container rounded-xl p-10 flex flex-col items-center text-center relative shadow-2xl overflow-hidden">
+<div class="absolute inset-0 opacity-10 pointer-events-none">
+<svg height="100%" preserveaspectratio="none" viewbox="0 0 100 100" width="100%">
+<path d="M0 100 C 20 0 50 0 100 100" fill="transparent" stroke="white"></path>
+</svg>
+</div>
+<div class="absolute top-6 left-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-fixed text-4xl" data-icon="workspace_premium" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-white font-black tracking-widest text-xs uppercase">Elite Status</span>
+</div>
+<div class="w-32 h-32 rounded-full border-4 border-tertiary-fixed p-1 mb-6 relative">
+<img alt="Candidate" class="w-full h-full object-cover rounded-full" data-alt="Close up portrait of a male professional with a warm smile, high-end commercial photography style, crisp details" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqDo92o9VTztZeDOC-0nN4nV55xos6mPWMdeuLWmz1hhPCKA3hkcc9wnrl-lx_kpEijvDZfPaUQ0Vm1zBgRqR4ajrj9w6uC6nTtHUDvSUe2kZmcnb4ho9fURY7QKlc3BxfJEwYkNMmQ4V_COl3lgRL9tSfnEhL1aakIJSoaNbaoBGUmwoi3REV2UHHrv2w6_wkB9EvS8tJJ17m9Cs7e9ZSMcEaiYMQg71ayE4V7v9SG76qvMIJbP4J2B9iLkD7Uv4-MeZbWmCjjIU"/>
+<div class="absolute -bottom-2 -right-2 bg-tertiary rounded-full p-2 border-4 border-primary">
+<span class="material-symbols-outlined text-white text-xl" data-icon="trophy" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+</div>
+<div class="text-blue-200 font-bold text-sm uppercase tracking-widest mb-1">Overall Leader</div>
+<h3 class="text-4xl font-black text-white mb-2 tracking-tight">Marcus Vane</h3>
+<div class="text-white font-black text-5xl tracking-tighter mb-6">1,042 <span class="text-sm uppercase tracking-normal font-medium text-blue-200">Total Score</span></div>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-white/10 backdrop-blur-md rounded-lg text-xs font-bold text-white uppercase">Backend Specialist</div>
+<div class="px-4 py-2 bg-white/10 backdrop-blur-md rounded-lg text-xs font-bold text-white uppercase">IIT Bombay</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="lg:col-span-3 lg:mt-12 bg-surface-container-low rounded-xl p-8 flex flex-col items-center text-center relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4">
+<span class="material-symbols-outlined text-tertiary-container text-3xl opacity-60" data-icon="stars">stars</span>
+</div>
+<div class="w-24 h-24 rounded-full border-4 border-tertiary-container/30 p-1 mb-4">
+<img alt="Candidate" class="w-full h-full object-cover rounded-full" data-alt="Editorial fashion-style portrait of a young professional woman, neutral tones, sophisticated mood, studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCruiv49Mjxrk-5SFSFHMbU1GkZ6Kv2PNSKYWYsnbannHU8WSWhu5PntHgmrnJbhcHezcj_zM_KsItU1j2RGDSdWLbFST5KTiprYf7LPB90Vls70lRsFB__nZ1vQGr0A2P51eU0pvwCyEspoFpH0t1Ak74Y7kaXlK9Pn1rvUjYEA4neob0bDeywvGc20gdutDCe5ND7zTXfdOsPb9kYTSmwsY_ydyNgqda3t1NQK7l2zeeQMFK_lD9tiHJienNqrYiEZnxTIiZKiDY"/>
+</div>
+<div class="text-slate-500 font-bold text-sm uppercase tracking-widest mb-1">Rank #3</div>
+<h3 class="text-xl font-bold text-on-surface mb-1">Sarah Chen</h3>
+<div class="text-primary font-black text-2xl tracking-tighter">962 <span class="text-xs uppercase tracking-normal font-medium text-on-surface-variant">Pts</span></div>
+<div class="mt-4 px-3 py-1 bg-white rounded-full text-xs font-bold text-slate-500 uppercase">Fullstack - MIT</div>
+</div>
+</div>
+<!-- Remaining Ranking (Clean Table Layout) -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden border border-slate-100/50">
+<div class="px-8 py-6 border-b border-slate-100 flex justify-between items-center bg-slate-50/50">
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">Complete Rankings</h4>
+<div class="flex items-center gap-4">
+<div class="flex bg-white rounded-full px-4 py-2 border border-slate-200">
+<span class="material-symbols-outlined text-slate-400 mr-2" data-icon="search">search</span>
+<input class="text-xs border-none focus:ring-0 p-0 bg-transparent text-on-surface" placeholder="Search student..." type="text"/>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-[10px] uppercase tracking-[0.2em] text-slate-400 font-black border-b border-slate-100">
+<th class="px-8 py-4 w-20">Rank</th>
+<th class="px-8 py-4">Candidate</th>
+<th class="px-8 py-4">Technical Score</th>
+<th class="px-8 py-4">Aptitude</th>
+<th class="px-8 py-4">Behavioral</th>
+<th class="px-8 py-4 text-right">Total Pts</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-8 py-6 font-bold text-slate-400">04</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="Close up of a professional man in business casual attire looking directly at camera, soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDLv7tIhJIY-vNIp4i0qmsXIqf2HNNibom7DGuGxTzxYfrHd896cRrsQZ6t3D1XDgbVi-fCqdMoJCCWWWqw9uivUjKRPYX6TzPqHBPMdoz9eSyHOf6W85Oo7SU8P3E0UYTYltCyKWt8l41Gnvp3dZzE9_XnYKU2CpcrY6MUeWjpjJkmAylmCRWIzTV2etoqrwK8NNkoXOF2yn83-b6-rImd1x6TDsT3-P2TaQpAQEnBU_PGzmOnU-0IInaz6LrUDCFqXZXSoAeVTc"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Arjun Mehta</div>
+<div class="text-[10px] text-slate-400 uppercase font-medium">IIT Delhi • Data Science</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface">482 <span class="text-slate-300">/ 500</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">240 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">210 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-right font-black text-primary">932</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-6 font-bold text-slate-400">05</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="Portrait of a young business woman smiling, wearing a blazer, professional atmosphere" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAelVRu76VpTQoKcZecUBEjQ_F8knM2niucQb8ygI91wZpEy4G8W8hfJwoxgA1MJWMwTR6XafwZpDOpPkZdDV8OYre6dPpX1yXfkmdJ3kvnqVx6LuqI5-U8GdzLY_FLMK1KQCYjGWGr3PRJNDzrccTw54cNA2gFiwGq5XYyj1toDjL23Z_B73Ia7UB0V8z535tNYF12BoJ_sYK2bIlShIhta4eEqPCZx1EKjZfx3PA6Ujx9bMWlCesn5QLxX3njiZZZf1tk3gV3Xts"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Priya Sharma</div>
+<div class="text-[10px] text-slate-400 uppercase font-medium">Georgia Tech • Cyber Security</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface">475 <span class="text-slate-300">/ 500</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">235 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">220 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-right font-black text-primary">930</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-6 font-bold text-slate-400">06</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="Business professional man headshot against a white background, corporate style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbZqxo1DzQqq1kyDQKgwADse8Bz5RScXbeyC2HEKKKI9lwnR_NF9bJsJLwAaqoipskgO4CVDZZHGAMBCUWODqfI2Vs5ovU_kQQQ8QNqvW89PDIcYqWYW9jcRkIcC8B2y4XJ9UOWemQFGT1VR0-p2e_S20OP5yNLx8ggIoBjFx_tysstCqdY48LKaV9y98BxybiOPtD25eZubbBdOlLYWTW76B0IrqFrZGhQZCJjXmQixeRBTNeYiwu7uWOX-6Gt20yRV3-guo-5aA"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">David Kim</div>
+<div class="text-[10px] text-slate-400 uppercase font-medium">UCL • Software Engineering</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface">460 <span class="text-slate-300">/ 500</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">245 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">215 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-right font-black text-primary">920</td>
+</tr>
+<!-- Row 7 -->
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-6 font-bold text-slate-400">07</td>
+<td class="px-8 py-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-100 overflow-hidden">
+<img alt="Student" class="w-full h-full object-cover" data-alt="Young professional woman smiling, diverse candidate profile photo, bright clean lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP8LWGCbtNdraxCFQZhUpJYYgDMLKATX5psi81Si0jDZIBO3qIu91KX4JSLq45DMIjoruxk0qIEqDDAe6jFNPQaH1OqQ5do-yU_k9aGu_Hy2UZijSexnNDUhs-InfaoTPjYw43PuirAaIuk3G1fXb091fiUQEpUN1FOIvbrOm2xk8zQbFiIMWQQHMfivv0EwvI9gGXndPHjvBXUnJlJ4tcebOj4nxOPygOI941Y9VY2y5qv2ehVWDuOVWY5mQ1tB6uDDouFIu9GjM"/>
+</div>
+<div>
+<div class="text-sm font-bold text-on-surface">Isabella Rossi</div>
+<div class="text-[10px] text-slate-400 uppercase font-medium">Politecnico di Milano • UI/UX</div>
+</div>
+</div>
+</td>
+<td class="px-8 py-6 text-sm text-on-surface">440 <span class="text-slate-300">/ 500</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">230 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-sm text-on-surface">245 <span class="text-slate-300">/ 250</span></td>
+<td class="px-8 py-6 text-right font-black text-primary">915</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-6 bg-slate-50/50 flex justify-center border-t border-slate-100">
+<button class="text-xs font-black uppercase tracking-widest text-primary hover:text-primary-container transition-colors">Load More Rankings</button>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Visible on Mobile) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/80 backdrop-blur-xl shadow-[0_-4px_12px_rgba(0,0,0,0.05)] border-t border-slate-100">
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="dashboard">dashboard</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-900 bg-blue-50 rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="emoji_events">emoji_events</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Leader</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="work">work</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Settings</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 border-t border-slate-100 bg-slate-50">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto">
+<div class="text-blue-900 font-bold">Placement Portal</div>
+<div class="text-xs font-medium text-slate-500">© 2024 Sovereign Professional Portal. All rights reserved.</div>
+<div class="flex gap-6">
+<a class="text-xs font-medium text-slate-500 hover:text-blue-600" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-slate-500 hover:text-blue-600" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-slate-500 hover:text-blue-600" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

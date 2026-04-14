@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Placement Portal | Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary-fixed": "#001a40",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-surface-variant": "#424752",
+                        "secondary-fixed-dim": "#b3c7f1",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#313030",
+                        "on-primary-fixed-variant": "#004491",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-container": "#f0eded",
+                        "tertiary-fixed": "#ffdbcc",
+                        "outline-variant": "#c2c6d4",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "tertiary": "#722b00",
+                        "on-background": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "inverse-primary": "#acc7ff",
+                        "on-primary-container": "#bbd0ff",
+                        "surface": "#fcf9f8",
+                        "primary": "#003f87",
+                        "surface-tint": "#115cb9",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727784",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-secondary-fixed": "#041b3c",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-container": "#475a7f",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-container": "#0056b3",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#983c00",
+                        "secondary-fixed": "#d7e2ff",
+                        "secondary-container": "#bfd2fd",
+                        "error-container": "#ffdad6",
+                        "secondary": "#4c5e84",
+                        "on-tertiary-container": "#ffc2a7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-header {
+            letter-spacing: -0.02em;
+        }
+        .label-caps {
+            letter-spacing: 0.05em;
+            font-size: 0.6875rem;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none flex justify-between items-center px-6 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-900 dark:text-blue-400 active:scale-95 duration-200 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full" data-icon="grid_view">grid_view</button>
+<span class="text-xl font-black tracking-tighter text-blue-900 dark:text-blue-400">Placement Portal</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-blue-700 dark:text-blue-300 font-semibold text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm px-2 py-1 rounded" href="#">Quizzes</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm px-2 py-1 rounded" href="#">Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-sm px-2 py-1 rounded" href="#">Settings</a>
+</nav>
+<div class="h-10 w-10 rounded-full bg-primary-fixed flex items-center justify-center overflow-hidden border-2 border-primary/10">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Close-up studio portrait of a confident young professional man with a friendly expression, soft lighting, neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDD3ldsDIPukiaZJcBtGCotYCWXUUuC8u83WZYdSvZywiVTF4UxzpvsMBowvmWutwCnHwZh3W2aYoDcVEfBAj7RSbpE23hZ-Yf9Q5dgTOXqiREfXJeZfPBXoMaLvnJwohgPfvTwSHj4RLg7xYhWd7o3RxMa9A_1ey5pAGkYChUj3399vfacjROg5QffmbVxc8qjmIxc46lXTyp5YAWSlvs0ZC7sWzLWapraUwA5rx-XSsMQ13xJBE8ZrzhArsD-FnvlQqX_1qSl5g"/>
+</div>
+</div>
+<div class="md:hidden">
+<button class="material-symbols-outlined text-blue-900" data-icon="menu">menu</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-6 md:px-12 max-w-7xl mx-auto">
+<!-- Hero Section: Intentional Asymmetry -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
+<div class="md:col-span-8">
+<span class="label-caps font-bold text-primary uppercase mb-2 block">CANDIDATE DASHBOARD</span>
+<h1 class="text-5xl md:text-6xl font-extrabold editorial-header text-on-surface mb-4">Welcome back, <br/>Alexander.</h1>
+<p class="text-on-surface-variant max-w-lg body-md leading-relaxed">Your application phase is currently at <span class="font-bold text-primary italic">82% readiness</span>. Based on last week's mock interviews, you're ahead of 94% of candidates in Technical Proficiency.</p>
+</div>
+<!-- User Profile Summary (Focus Layer) -->
+<div class="md:col-span-4 bg-surface-container-lowest p-6 rounded-xl shadow-sm border-b-4 border-primary">
+<div class="flex items-center gap-4 mb-6">
+<div class="h-16 w-16 rounded-full overflow-hidden">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Professional headshot of a male student wearing a white shirt, soft office background, natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDo2UiND0Ya55mjyKwoq3m2vEmzQU0udLJuMpT3-JEjiY9FGiOtHYNOKDGZuzTVBVfGum28z24nHY8c6Gp94Q05DCuabM9551T8DifsyWDhMH9cL95EK87TG92oqoDPSVkfxURfDj9nktDHTRFM1S05Izz4APECQ-cfM4huMKsrNPSIsdo2wiAn28h7CB2HuL32Zm00kW35UfGgLsMt_tIiGlGfOyECrOGme1Po-5wkTWSM8mJ_F6gmjDaHDnvKMJ2R5IekZELVKd4"/>
+</div>
+<div>
+<h3 class="text-lg font-bold editorial-header">Alexander Chen</h3>
+<p class="text-sm text-on-surface-variant">Final Year B.Tech CSE</p>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">University ID</span>
+<span class="font-mono font-bold">#UP-2024-883</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Current CGPA</span>
+<span class="font-mono font-bold">9.24/10.0</span>
+</div>
+<button class="w-full mt-4 py-2 bg-primary text-white font-bold rounded-lg hover:bg-primary-container transition-all text-sm">View Full Resume</button>
+</div>
+</div>
+</section>
+<!-- Stats Grid (Tonal Architecture) -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="quiz">quiz</span>
+<span class="text-xs text-primary font-bold">+3 this week</span>
+</div>
+<div class="text-3xl font-black editorial-header mb-1">42</div>
+<div class="label-caps text-on-surface-variant font-bold">TOTAL QUIZZES</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-primary" data-icon="insights">insights</span>
+<span class="text-xs text-primary font-bold">Top 5%</span>
+</div>
+<div class="text-3xl font-black editorial-header mb-1">88%</div>
+<div class="label-caps text-on-surface-variant font-bold">AVERAGE SCORE</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-tertiary" data-icon="work">work</span>
+<span class="text-xs text-tertiary font-bold">2 Interviews Scheduled</span>
+</div>
+<div class="text-3xl font-black editorial-header mb-1">12</div>
+<div class="label-caps text-on-surface-variant font-bold">APPLICATIONS SENT</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<span class="material-symbols-outlined text-secondary" data-icon="timer">timer</span>
+<span class="text-xs text-secondary font-bold">Last 30 days</span>
+</div>
+<div class="text-3xl font-black editorial-header mb-1">14.2h</div>
+<div class="label-caps text-on-surface-variant font-bold">PREP TIME INVESTED</div>
+</div>
+</section>
+<!-- AI Performance Analysis & Recent Activity: Bento Style -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- AI Performance Analysis (Signature Gradient) -->
+<div class="lg:col-span-7 bg-on-primary-fixed text-white p-8 rounded-2xl relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary-container opacity-20 blur-[100px] rounded-full -mr-20 -mt-20"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary-container" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="text-2xl font-bold tracking-tight editorial-header">AI Performance Analysis</h2>
+</div>
+<div class="bg-white/5 backdrop-blur-md rounded-xl p-6 border border-white/10 mb-8">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div>
+<h3 class="font-bold text-lg mb-1">Weakness Detected: Logical Reasoning</h3>
+<p class="text-slate-300 text-sm leading-relaxed">Your response time on syllogism questions is 45% slower than the average benchmark for Fortune 500 placements.</p>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="label-caps text-primary-container font-bold">RECOMMENDED STUDY PATH</h4>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-white/10 p-4 rounded-lg hover:bg-white/20 transition-all cursor-pointer">
+<span class="block font-bold text-sm mb-1">Data Interpretation Masterclass</span>
+<span class="text-xs text-slate-400">1.5 hours • Advanced</span>
+</div>
+<div class="bg-white/10 p-4 rounded-lg hover:bg-white/20 transition-all cursor-pointer">
+<span class="block font-bold text-sm mb-1">Verbal Logic &amp; Inferences</span>
+<span class="text-xs text-slate-400">45 mins • Intermediate</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Recent Activity List (Tonal Transitions) -->
+<div class="lg:col-span-5 bg-surface-container-low p-8 rounded-2xl">
+<h2 class="text-2xl font-bold tracking-tight editorial-header mb-8">Recent Activity</h2>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group p-2 hover:bg-surface-container-high rounded-lg transition-all">
+<div class="h-12 w-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-blue-700" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm">Quantitative Quiz #12</h4>
+<p class="text-xs text-on-surface-variant">Completed with 94% accuracy</p>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase label-caps">2H AGO</span>
+</div>
+<div class="flex items-center gap-4 group p-2 hover:bg-surface-container-high rounded-lg transition-all">
+<div class="h-12 w-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-tertiary" data-icon="description">description</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm">Resume Updated</h4>
+<p class="text-xs text-on-surface-variant">Added 'AWS Practitioner' Certification</p>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase label-caps">YESTERDAY</span>
+</div>
+<div class="flex items-center gap-4 group p-2 hover:bg-surface-container-high rounded-lg transition-all">
+<div class="h-12 w-12 bg-white rounded-xl flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-secondary" data-icon="apartment">apartment</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-sm">New Application: Goldman Sachs</h4>
+<p class="text-xs text-on-surface-variant">Analyst - Technology Division</p>
+</div>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase label-caps">3D AGO</span>
+</div>
+</div>
+<button class="w-full mt-8 py-3 bg-surface-container-highest text-on-surface font-bold rounded-lg hover:bg-outline-variant/30 transition-all text-xs uppercase tracking-widest">See All History</button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl flex justify-around items-center px-4 py-3 pb-safe shadow-[0_-4px_12px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<a class="flex flex-col items-center justify-center text-blue-900 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="quiz">quiz</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Quizzes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Settings</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 border-t border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto">
+<div class="text-blue-900 dark:text-blue-400 font-bold">Placement Portal</div>
+<div class="text-xs font-medium text-slate-500 dark:text-slate-400">© 2024 Sovereign Professional Portal. All rights reserved.</div>
+<div class="flex gap-6">
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 underline" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 underline" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 underline" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>

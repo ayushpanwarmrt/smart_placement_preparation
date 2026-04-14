@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Leaderboard - Placement Portal</title>
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary-blue: #003f87;
+            --dark-blue: #001a40;
+            --surface-bg: #fcf9f8;
+            --card-bg: #ffffff;
+            --text-main: #1c1b1b;
+            --text-muted: #424752;
+            --accent-gold: #ffb694;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--surface-bg);
+            color: var(--text-main);
+            padding-bottom: 80px; /* Space for mobile nav */
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #eee;
+        }
+
+        .brand-text {
+            color: var(--dark-blue);
+            font-weight: 900;
+            letter-spacing: -0.5px;
+        }
+
+        .hero-section {
+            padding-top: 100px;
+            padding-bottom: 40px;
+        }
+
+        .leader-pill {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .card-podium {
+            border: none;
+            border-radius: 1rem;
+            transition: transform 0.3s ease;
+            height: 100%;
+        }
+
+        .rank-1-card {
+            background: linear-gradient(135deg, var(--primary-blue), #0056b3);
+            color: white;
+            box-shadow: 0 15px 35px rgba(0, 63, 135, 0.2);
+        }
+
+        .rank-2-3-card {
+            background-color: #f6f3f2;
+        }
+
+        .profile-img-lg {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent-gold);
+        }
+
+        .profile-img-md {
+            width: 90px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid #dee2e6;
+        }
+
+        .profile-img-sm {
+            width: 40px;
+            height: 40px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .nav-tabs-custom .nav-link {
+            border: none;
+            color: var(--text-muted);
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            position: relative;
+        }
+
+        .nav-tabs-custom .nav-link.active {
+            color: var(--primary-blue);
+            background: none;
+        }
+
+        .nav-tabs-custom .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-blue);
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .table thead th {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #94a3b8;
+            font-weight: 800;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 1.5rem 2rem;
+        }
+
+        .table tbody td {
+            padding: 1.5rem 2rem;
+            vertical-align: middle;
+            border-bottom: 1px solid #f8fafc;
+        }
+
+        .mobile-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid #eee;
+            z-index: 1050;
+        }
+
+        .mobile-nav .nav-link {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .mobile-nav .nav-link.active {
+            color: var(--dark-blue);
+            background: #f0f7ff;
+            border-radius: 12px;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: block;
+            margin-bottom: 2px;
+        }
+
+        .search-input-group {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 2rem;
+            padding-left: 1rem;
+        }
+
+        .search-input-group input {
+            border: none;
+            box-shadow: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav { display: none !important; }
+            .hero-section h2 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+<!-- Header -->
+<nav class="navbar navbar-expand-lg fixed-top px-md-4">
+<div class="container-fluid">
+<div class="d-flex align-items-center">
+<button class="btn btn-link text-dark p-2 me-2">
+<span class="material-symbols-outlined">grid_view</span>
+</button>
+<a class="navbar-brand brand-text m-0" href="#">Placement Portal</a>
+</div>
+<div class="desktop-nav d-none d-md-flex align-items-center ms-auto gap-4">
+<a class="nav-link text-primary fw-bold" href="#">Dashboard</a>
+<a class="nav-link text-secondary" href="#">Quizzes</a>
+<a class="nav-link text-secondary" href="#">Jobs</a>
+<div class="ms-3 border rounded-circle overflow-hidden" style="width: 40px; height: 40px;">
+<img alt="User" class="img-fluid" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWusp-26uLm-b6YrsD23XwSLIYCw6yt3McqbPzTbslK6Y3DINr607QBCLvCUzG4rsVDcvc5jPxOAt_OD6e4wkKG7BKKu2RjWgImmNuo4cqnBVj9aMl53-TTVRTCnsl49lKRELQbPZK4ljGk4q2MU85HSqesMSH64eBQ4cgbB9AFYhuCnaXujN9cjgKkVnjkJHc3ws-mP4sn81fhhlEyVPTHy2Td-PIMJ0VBC3xCe5Lk9WpQ9Vg8UMoUD51ogHOnm5RN3tTmTHTldo"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="container hero-section">
+<!-- Hero -->
+<div class="mb-5">
+<span class="leader-pill">Performance Analytics</span>
+<h2 class="display-4 fw-bold mb-3">Leaderboard</h2>
+<p class="text-muted lead col-lg-8">Real-time ranking of top candidates based on technical evaluations, aptitude scores, and soft-skill assessments.</p>
+</div>
+<!-- Podium Section -->
+<div class="row g-4 mb-5 align-items-end">
+<!-- Rank 2 -->
+<div class="col-lg-3 order-lg-1 order-2">
+<div class="card card-podium rank-2-3-card p-4 text-center shadow-sm">
+<div class="text-end">
+<span class="material-symbols-outlined text-secondary opacity-50">emoji_events</span>
+</div>
+<img alt="Elena" class="profile-img-md mx-auto mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDovBUAW1W5U-Yz7O9kTn6cNY7_UP1Qb9ux350FGaRnpQXJJ54E6cP7YDsAyzUSdMHdILFa-rycqyTPp7W1xZ6t3uWE4NGA4x5zkbBqzbKqK4BR9T4cDcfobCwhgfgVyNcKhoq8pQ6n03kiifDua4CduLMqaGVBf-wHpx3TU3VK4hi5orjB-VI7zKWcHsxlKQ2CYcz8vem9ksIjJMEF-6p659Oz_DYnjq1Nztsh7pgJkjr2OHu5M_9by0vKXMSJV8IduUA2D-sH36k"/>
+<small class="text-uppercase fw-bold text-muted ls-wide">Rank #2</small>
+<h5 class="fw-bold my-1">Elena Rodriguez</h5>
+<div class="h4 fw-black text-primary mb-3">984 <small class="fs-6 text-muted">PTS</small></div>
+<span class="badge rounded-pill bg-white text-dark py-2 px-3 shadow-sm border">CS - STANFORD</span>
+</div>
+</div>
+<!-- Rank 1 -->
+<div class="col-lg-6 order-lg-2 order-1">
+<div class="card card-podium rank-1-card p-5 text-center shadow-lg overflow-hidden position-relative">
+<div class="position-absolute top-0 start-0 p-4 d-flex align-items-center gap-2">
+<span class="material-symbols-outlined" style="color: var(--accent-gold); font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="small fw-black text-uppercase tracking-widest" style="font-size: 10px;">Elite Status</span>
+</div>
+<div class="position-relative d-inline-block mx-auto mb-4">
+<img alt="Marcus" class="profile-img-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqDo92o9VTztZeDOC-0nN4nV55xos6mPWMdeuLWmz1hhPCKA3hkcc9wnrl-lx_kpEijvDZfPaUQ0Vm1zBgRqR4ajrj9w6uC6nTtHUDvSUe2kZmcnb4ho9fURY7QKlc3BxfJEwYkNMmQ4V_COl3lgRL9tSfnEhL1aakIJSoaNbaoBGUmwoi3REV2UHHrv2w6_wkB9EvS8tJJ17m9Cs7e9ZSMcEaiYMQg71ayE4V7v9SG76qvMIJbP4J2B9iLkD7Uv4-MeZbWmCjjIU"/>
+<div class="position-absolute bottom-0 end-0 bg-warning p-2 rounded-circle border border-4 border-primary">
+<span class="material-symbols-outlined text-dark fs-5" style="font-variation-settings: 'FILL' 1;">trophy</span>
+</div>
+</div>
+<small class="text-info fw-bold text-uppercase ls-wide">Overall Leader</small>
+<h2 class="display-5 fw-black mb-1">Marcus Vane</h2>
+<div class="display-6 fw-black mb-4">1,042 <small class="fs-6 opacity-75">Total Score</small></div>
+<div class="d-flex justify-content-center gap-2">
+<span class="badge bg-white bg-opacity-10 py-2 px-3">Backend Specialist</span>
+<span class="badge bg-white bg-opacity-10 py-2 px-3">IIT Bombay</span>
+</div>
+</div>
+</div>
+<!-- Rank 3 -->
+<div class="col-lg-3 order-lg-3 order-3">
+<div class="card card-podium rank-2-3-card p-4 text-center shadow-sm">
+<div class="text-end">
+<span class="material-symbols-outlined text-warning opacity-50">stars</span>
+</div>
+<img alt="Sarah" class="profile-img-md mx-auto mb-3" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCruiv49Mjxrk-5SFSFHMbU1GkZ6Kv2PNSKYWYsnbannHU8WSWhu5PntHgmrnJbhcHezcj_zM_KsItU1j2RGDSdWLbFST5KTiprYf7LPB90Vls70lRsFB__nZ1vQGr0A2P51eU0pvwCyEspoFpH0t1Ak74Y7kaXlK9Pn1rvUjYEA4neob0bDeywvGc20gdutDCe5ND7zTXfdOsPb9kYTSmwsY_ydyNgqda3t1NQK7l2zeeQMFK_lD9tiHJienNqrYiEZnxTIiZKiDY"/>
+<small class="text-uppercase fw-bold text-muted ls-wide">Rank #3</small>
+<h5 class="fw-bold my-1">Sarah Chen</h5>
+<div class="h4 fw-black text-primary mb-3">962 <small class="fs-6 text-muted">PTS</small></div>
+<span class="badge rounded-pill bg-white text-dark py-2 px-3 shadow-sm border">FULLSTACK - MIT</span>
+</div>
+</div>
+</div>
+<!-- Filter & Search Section -->
+<div class="table-container mb-5">
+<div class="p-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 border-bottom bg-light bg-opacity-50">
+<ul class="nav nav-tabs nav-tabs-custom border-0" id="leaderboardTabs" role="tablist">
+<li class="nav-item" role="presentation">
+<button class="nav-link active" data-bs-target="#global-rankings" data-bs-toggle="tab" id="global-tab" role="tab" type="button">GLOBAL</button>
+</li>
+<li class="nav-item" role="presentation">
+<button class="nav-link" data-bs-target="#dept-rankings" data-bs-toggle="tab" id="dept-tab" role="tab" type="button">DEPARTMENT</button>
+</li>
+</ul>
+<div class="input-group search-input-group" style="max-width: 300px;">
+<span class="material-symbols-outlined text-secondary align-self-center">search</span>
+<input class="form-control" id="studentSearch" placeholder="Search student..." type="text"/>
+</div>
+</div>
+<div class="tab-content">
+<div class="tab-pane fade show active" id="global-rankings" role="tabpanel">
+<div class="table-responsive">
+<table class="table table-hover mb-0" id="rankingTable">
+<thead>
+<tr>
+<th>Rank</th>
+<th>Candidate</th>
+<th>Technical Score</th>
+<th>Aptitude</th>
+<th>Behavioral</th>
+<th class="text-end">Total Pts</th>
+</tr>
+</thead>
+<tbody>
+<tr class="student-row">
+<td class="fw-bold text-muted">04</td>
+<td>
+<div class="d-flex align-items-center gap-3">
+<img alt="Arjun" class="profile-img-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDLv7tIhJIY-vNIp4i0qmsXIqf2HNNibom7DGuGxTzxYfrHd896cRrsQZ6t3D1XDgbVi-fCqdMoJCCWWWqw9uivUjKRPYX6TzPqHBPMdoz9eSyHOf6W85Oo7SU8P3E0UYTYltCyKWt8l41Gnvp3dZzE9_XnYKU2CpcrY6MUeWjpjJkmAylmCRWIzTV2etoqrwK8NNkoXOF2yn83-b6-rImd1x6TDsT3-P2TaQpAQEnBU_PGzmOnU-0IInaz6LrUDCFqXZXSoAeVTc"/>
+<div>
+<div class="fw-bold student-name">Arjun Mehta</div>
+<small class="text-muted text-uppercase fw-semibold" style="font-size: 10px;">IIT Delhi • Data Science</small>
+</div>
+</div>
+</td>
+<td>482 <small class="text-light-emphasis">/ 500</small></td>
+<td>240 <small class="text-light-emphasis">/ 250</small></td>
+<td>210 <small class="text-light-emphasis">/ 250</small></td>
+<td class="text-end fw-black text-primary">932</td>
+</tr>
+<tr class="student-row">
+<td class="fw-bold text-muted">05</td>
+<td>
+<div class="d-flex align-items-center gap-3">
+<img alt="Priya" class="profile-img-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAelVRu76VpTQoKcZecUBEjQ_F8knM2niucQb8ygI91wZpEy4G8W8hfJwoxgA1MJWMwTR6XafwZpDOpPkZdDV8OYre6dPpX1yXfkmdJ3kvnqVx6LuqI5-U8GdzLY_FLMK1KQCYjGWGr3PRJNDzrccTw54cNA2gFiwGq5XYyj1toDjL23Z_B73Ia7UB0V8z535tNYF12BoJ_sYK2bIlShIhta4eEqPCZx1EKjZfx3PA6Ujx9bMWlCesn5QLxX3njiZZZf1tk3gV3Xts"/>
+<div>
+<div class="fw-bold student-name">Priya Sharma</div>
+<small class="text-muted text-uppercase fw-semibold" style="font-size: 10px;">Georgia Tech • Cyber Security</small>
+</div>
+</div>
+</td>
+<td>475 <small class="text-light-emphasis">/ 500</small></td>
+<td>235 <small class="text-light-emphasis">/ 250</small></td>
+<td>220 <small class="text-light-emphasis">/ 250</small></td>
+<td class="text-end fw-black text-primary">930</td>
+</tr>
+<tr class="student-row">
+<td class="fw-bold text-muted">06</td>
+<td>
+<div class="d-flex align-items-center gap-3">
+<img alt="David" class="profile-img-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbZqxo1DzQqq1kyDQKgwADse8Bz5RScXbeyC2HEKKKI9lwnR_NF9bJsJLwAaqoipskgO4CVDZZHGAMBCUWODqfI2Vs5ovU_kQQQ8QNqvW89PDIcYqWYW9jcRkIcC8B2y4XJ9UOWemQFGT1VR0-p2e_S20OP5yNLx8ggIoBjFx_tysstCqdY48LKaV9y98BxybiOPtD25eZubbBdOlLYWTW76B0IrqFrZGhQZCJjXmQixeRBTNeYiwu7uWOX-6Gt20yRV3-guo-5aA"/>
+<div>
+<div class="fw-bold student-name">David Kim</div>
+<small class="text-muted text-uppercase fw-semibold" style="font-size: 10px;">UCL • Software Engineering</small>
+</div>
+</div>
+</td>
+<td>460 <small class="text-light-emphasis">/ 500</small></td>
+<td>245 <small class="text-light-emphasis">/ 250</small></td>
+<td>215 <small class="text-light-emphasis">/ 250</small></td>
+<td class="text-end fw-black text-primary">920</td>
+</tr>
+<tr class="student-row">
+<td class="fw-bold text-muted">07</td>
+<td>
+<div class="d-flex align-items-center gap-3">
+<img alt="Isabella" class="profile-img-sm" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCP8LWGCbtNdraxCFQZhUpJYYgDMLKATX5psi81Si0jDZIBO3qIu91KX4JSLq45DMIjoruxk0qIEqDDAe6jFNPQaH1OqQ5do-yU_k9aGu_Hy2UZijSexnNDUhs-InfaoTPjYw43PuirAaIuk3G1fXb091fiUQEpUN1FOIvbrOm2xk8zQbFiIMWQQHMfivv0EwvI9gGXndPHjvBXUnJlJ4tcebOj4nxOPygOI941Y9VY2y5qv2ehVWDuOVWY5mQ1tB6uDDouFIu9GjM"/>
+<div>
+<div class="fw-bold student-name">Isabella Rossi</div>
+<small class="text-muted text-uppercase fw-semibold" style="font-size: 10px;">Politecnico di Milano • UI/UX</small>
+</div>
+</div>
+</td>
+<td>440 <small class="text-light-emphasis">/ 500</small></td>
+<td>230 <small class="text-light-emphasis">/ 250</small></td>
+<td>245 <small class="text-light-emphasis">/ 250</small></td>
+<td class="text-end fw-black text-primary">915</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="tab-pane fade p-5 text-center text-muted" id="dept-rankings" role="tabpanel">
+<span class="material-symbols-outlined fs-1 mb-3">category</span>
+<p>Department rankings are currently being compiled. Check back soon!</p>
+</div>
+</div>
+<div class="p-4 border-top text-center bg-light bg-opacity-50">
+<button class="btn btn-link text-decoration-none fw-black text-primary text-uppercase tracking-widest small">Load More Rankings</button>
+</div>
+</div>
+</main>
+<!-- Mobile Nav -->
+<div class="mobile-nav d-md-none">
+<div class="row g-0 py-2">
+<div class="col text-center">
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                    Dashboard
+                </a>
+</div>
+<div class="col text-center">
+<a class="nav-link active" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emoji_events</span>
+                    Leader
+                </a>
+</div>
+<div class="col text-center">
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined">work</span>
+                    Jobs
+                </a>
+</div>
+<div class="col text-center">
+<a class="nav-link" href="#">
+<span class="material-symbols-outlined">settings</span>
+                    Settings
+                </a>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="bg-light py-5 mt-5 border-top">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-md-4 mb-3 mb-md-0">
+<h5 class="brand-text m-0">Placement Portal</h5>
+</div>
+<div class="col-md-4 text-center mb-3 mb-md-0">
+<small class="text-muted">© 2024 Sovereign Professional Portal. All rights reserved.</small>
+</div>
+<div class="col-md-4 text-md-end d-flex gap-3 justify-content-md-end justify-content-center">
+<a class="text-muted text-decoration-none small" href="#">Privacy Policy</a>
+<a class="text-muted text-decoration-none small" href="#">Terms</a>
+<a class="text-muted text-decoration-none small" href="#">Support</a>
+</div>
+</div>
+</div>
+</footer>
+<!-- Bootstrap & JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+        // Search Filtering Logic
+        document.getElementById('studentSearch').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const rows = document.querySelectorAll('.student-row');
+            
+            rows.forEach(row => {
+                const name = row.querySelector('.student-name').textContent.toLowerCase();
+                if (name.includes(searchTerm)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+
+        // Simple Tab Awareness
+        const triggerTabList = document.querySelectorAll('#leaderboardTabs button')
+        triggerTabList.forEach(triggerEl => {
+            const tabTrigger = new bootstrap.Tab(triggerEl)
+            triggerEl.addEventListener('click', event => {
+                event.preventDefault()
+                tabTrigger.show()
+                // Clear search on tab switch for better UX
+                document.getElementById('studentSearch').value = '';
+                document.querySelectorAll('.student-row').forEach(r => r.style.display = '');
+            })
+        })
+    </script>
+</body></html>

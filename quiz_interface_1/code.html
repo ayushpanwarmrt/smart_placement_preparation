@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Placement Portal - Skill Assessment</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f6f3f2",
+                        "on-primary-fixed": "#001a40",
+                        "tertiary-fixed-dim": "#ffb694",
+                        "on-surface-variant": "#424752",
+                        "secondary-fixed-dim": "#b3c7f1",
+                        "on-secondary-fixed-variant": "#34476a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#7b2f00",
+                        "inverse-surface": "#313030",
+                        "on-primary-fixed-variant": "#004491",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#351000",
+                        "surface-container": "#f0eded",
+                        "tertiary-fixed": "#ffdbcc",
+                        "outline-variant": "#c2c6d4",
+                        "surface-bright": "#fcf9f8",
+                        "primary-fixed": "#d7e2ff",
+                        "surface-dim": "#dcd9d9",
+                        "on-error-container": "#93000a",
+                        "background": "#fcf9f8",
+                        "tertiary": "#722b00",
+                        "on-background": "#1c1b1b",
+                        "on-error": "#ffffff",
+                        "on-surface": "#1c1b1b",
+                        "surface-variant": "#e5e2e1",
+                        "inverse-primary": "#acc7ff",
+                        "on-primary-container": "#bbd0ff",
+                        "surface": "#fcf9f8",
+                        "primary": "#003f87",
+                        "surface-tint": "#115cb9",
+                        "on-secondary": "#ffffff",
+                        "outline": "#727784",
+                        "surface-container-highest": "#e5e2e1",
+                        "primary-fixed-dim": "#acc7ff",
+                        "on-secondary-fixed": "#041b3c",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#eae7e7",
+                        "on-secondary-container": "#475a7f",
+                        "inverse-on-surface": "#f3f0ef",
+                        "primary-container": "#0056b3",
+                        "on-tertiary": "#ffffff",
+                        "tertiary-container": "#983c00",
+                        "secondary-fixed": "#d7e2ff",
+                        "secondary-container": "#bfd2fd",
+                        "error-container": "#ffdad6",
+                        "secondary": "#4c5e84",
+                        "on-tertiary-container": "#ffc2a7"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .tonal-transition {
+            background: linear-gradient(to bottom, transparent, var(--surface-container-low));
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 max-w-full mx-auto">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-blue-900 dark:text-blue-400 active:scale-95 duration-200" data-icon="grid_view">grid_view</button>
+<h1 class="text-xl font-black tracking-tighter text-blue-900 dark:text-blue-400 font-sans tracking-tight font-bold">Placement Portal</h1>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Dashboard</a>
+<a class="text-blue-700 dark:text-blue-300 font-semibold px-3 py-1 rounded-lg" href="#">Quizzes</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Jobs</a>
+<a class="text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-blue-900">Alex Sovereign</p>
+<p class="text-[10px] uppercase tracking-widest text-slate-500">Candidate ID: 8821</p>
+</div>
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-on-primary font-bold overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional headshot of a young male professional against a neutral studio background with soft directional lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX8uMkUQfdjhAp82CGAs_s-7zf-uSbSDgzAa0I6882EvwJWjOxDKU_Wx-eX2ehC9opvxbGuvHoPL2cgiROM4_JD55_AZhrOBiGk93L0LiYmvtXt2ZiRyc8ltykYDvKcQOaUmC6iis3WZZ27sHSdeBMgKAHTbH7ozBBCrJW7kM0T1C-GBa9-28aZyMw41dg5mTIB5BHXtwBqIqNmWRBjDigGrj5ZJtReCMDrHNwrh1ZoA2Q19Vd7giE9NJ2-_eMovDj5I-rrmzZr3I"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content: Quiz Focus Mode -->
+<main class="pt-24 pb-32 min-h-screen max-w-7xl mx-auto px-6">
+<!-- Intentional Asymmetry Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Left Column: Question Header & Timer (40%) -->
+<div class="lg:col-span-5 space-y-8">
+<div class="space-y-2">
+<span class="label-sm text-[0.6875rem] font-bold uppercase tracking-[0.05em] text-tertiary">Assessment in Progress</span>
+<h2 class="text-5xl font-extrabold tracking-tight text-on-surface leading-tight">Advanced Quantitative Aptitude</h2>
+</div>
+<!-- Timer Card: Tonal Architecture -->
+<div class="bg-surface-container-low p-8 rounded-xl space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined" data-icon="timer">timer</span>
+<span class="text-sm font-bold uppercase tracking-widest">Time Remaining</span>
+</div>
+<span class="text-3xl font-mono font-black text-on-surface">14:52</span>
+</div>
+<!-- Placement Tracker Style Progress -->
+<div class="h-2 w-full bg-outline-variant/15 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%] shadow-[0_0_12px_rgba(0,63,135,0.4)]"></div>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Ensure you review all marked questions before the countdown hits zero. The session will auto-submit.</p>
+</div>
+<!-- Breadcrumb/Progress -->
+<div class="flex flex-wrap gap-2">
+<div class="px-3 py-1 bg-primary text-on-primary rounded text-xs font-bold">Q 12/25</div>
+<div class="px-3 py-1 bg-surface-container-highest text-on-surface-variant rounded text-xs font-medium">Difficulty: Advanced</div>
+<div class="px-3 py-1 bg-tertiary-container/10 text-tertiary rounded text-xs font-bold">Topic: Probability</div>
+</div>
+</div>
+<!-- Right Column: Question & Options (60%) -->
+<div class="lg:col-span-7 space-y-6">
+<!-- Question Section -->
+<div class="bg-surface-container-lowest p-10 rounded-xl shadow-sm border border-outline-variant/10">
+<span class="label-sm text-[10px] font-bold uppercase tracking-widest text-outline mb-4 block">Question 12 of 25</span>
+<p class="text-2xl font-medium text-on-surface leading-snug mb-10">
+                        A bag contains 6 red and 4 blue balls. If three balls are drawn at random one after another with replacement, what is the probability that at least two of them are red?
+                    </p>
+<!-- Multiple Choice Options -->
+<div class="grid grid-cols-1 gap-4">
+<!-- Option A -->
+<button class="group flex items-center gap-4 p-5 rounded-xl bg-surface hover:bg-primary-container/5 border border-outline-variant/20 text-left transition-all active:scale-[0.98]">
+<span class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary font-bold transition-colors">A</span>
+<span class="text-lg text-on-surface-variant group-hover:text-on-surface">81/125</span>
+</button>
+<!-- Option B: Selected State -->
+<button class="group flex items-center gap-4 p-5 rounded-xl bg-primary-container/10 border-2 border-primary text-left transition-all relative">
+<span class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold">B</span>
+<span class="text-lg font-semibold text-primary">64/125</span>
+<span class="absolute right-6 material-symbols-outlined text-primary" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</button>
+<!-- Option C -->
+<button class="group flex items-center gap-4 p-5 rounded-xl bg-surface hover:bg-primary-container/5 border border-outline-variant/20 text-left transition-all active:scale-[0.98]">
+<span class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary font-bold transition-colors">C</span>
+<span class="text-lg text-on-surface-variant group-hover:text-on-surface">27/125</span>
+</button>
+<!-- Option D -->
+<button class="group flex items-center gap-4 p-5 rounded-xl bg-surface hover:bg-primary-container/5 border border-outline-variant/20 text-left transition-all active:scale-[0.98]">
+<span class="w-10 h-10 flex-shrink-0 flex items-center justify-center rounded-lg bg-surface-container-high group-hover:bg-primary group-hover:text-on-primary font-bold transition-colors">D</span>
+<span class="text-lg text-on-surface-variant group-hover:text-on-surface">108/125</span>
+</button>
+</div>
+</div>
+<!-- Navigation Controls -->
+<div class="flex items-center justify-between pt-4">
+<button class="flex items-center gap-2 px-6 py-3 rounded-xl bg-surface-container-high text-on-surface font-bold hover:bg-surface-container-highest transition-colors active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="arrow_back">arrow_back</span>
+                        Previous
+                    </button>
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-xl bg-surface-container-high text-primary font-bold hover:bg-surface-container-highest transition-colors active:scale-95">
+                            Mark for Review
+                        </button>
+<button class="flex items-center gap-2 px-8 py-3 rounded-xl bg-primary text-on-primary font-bold hover:opacity-90 transition-all active:scale-95 shadow-lg shadow-primary/20">
+                            Next
+                            <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Submit Section -->
+<div class="mt-12 p-8 border-t-2 border-dashed border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-6">
+<div class="space-y-1 text-center md:text-left">
+<p class="text-sm font-bold text-on-surface">Finished with all sections?</p>
+<p class="text-xs text-on-surface-variant">Review your answers before final submission.</p>
+</div>
+<button class="w-full md:w-auto px-10 py-4 bg-tertiary text-on-tertiary font-black rounded-xl hover:opacity-90 transition-all active:scale-95 shadow-xl shadow-tertiary/20">
+                        Submit Quiz
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-blue-900 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="quiz" style="font-variation-settings: 'FILL' 1;">quiz</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Quizzes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="work">work</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Jobs</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-600 hover:text-blue-700" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-[11px] font-bold uppercase tracking-widest Inter">Settings</span>
+</a>
+</nav>
+<!-- Footer -->
+<footer class="w-full py-12 px-6 border-t border-slate-100 dark:border-slate-900 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center gap-4 max-w-7xl mx-auto">
+<div class="flex flex-col gap-2">
+<span class="font-bold text-blue-900 dark:text-blue-400">Sovereign Professional Portal</span>
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400">© 2024 Sovereign Professional Portal. All rights reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Privacy Policy</a>
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Terms of Service</a>
+<a class="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">Support</a>
+</div>
+</div>
+</footer>
+</body></html>
